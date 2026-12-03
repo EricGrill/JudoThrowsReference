@@ -17,7 +17,11 @@ async function startServer(upstream) {
     },
   };
   const context = {
-    require: (name) => name === 'http' ? fakeHttp : require(name),
+    require: (name) => {
+      if (name === 'http') return fakeHttp;
+      if (name.startsWith('.')) return require(path.join(ROOT, name));
+      return require(name);
+    },
     __dirname: ROOT, process: { argv: [], env: {} },
     URL, AbortSignal, AbortController, setTimeout, clearTimeout,
     console: { log() {} }, fetch: upstream,
@@ -30,7 +34,7 @@ async function startServer(upstream) {
 const sampleVideo = { videoRenderer: { videoId: 'abcdefghijk', title: { runs: [{ text: 'Throw demonstration' }] }, ownerText: { runs: [{ text: 'A coach' }] } } };
 
  test('catalog contains 68 unique complete throws', async () => {
-  const source = fs.readFileSync(path.join(ROOT, 'src/throws.js'), 'utf8');
+  const source = fs.readFileSync(path.join(ROOT, 'public/src/throws.js'), 'utf8');
   const { THROWS } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
   assert.equal(THROWS.length, 68);
   assert.equal(new Set(THROWS.map((item) => item.id)).size, 68);
@@ -80,6 +84,23 @@ test('video API validates input and caches successful results', async (t) => {
   assert.equal(calls, 0);
   for (let i = 0; i < 2; i++) assert.equal((await fetch(`${app.base}/api/search?q=seoi+nage`)).status, 200);
   assert.equal(calls, 1);
+});
+
+test('Vercel search function preserves validation and security headers', async () => {
+  const handler = require('../api/search');
+  const response = {
+    headers: {},
+    status: 200,
+    body: '',
+    setHeader(name, value) { this.headers[name] = value; },
+    writeHead(status) { this.status = status; },
+    end(body = '') { this.body = body; },
+  };
+  await handler({ method: 'GET', url: '/api/search' }, response);
+  assert.equal(response.status, 400);
+  assert.equal(response.headers['X-Content-Type-Options'], 'nosniff');
+  assert.equal(response.headers['Referrer-Policy'], 'strict-origin-when-cross-origin');
+  assert.match(response.body, /1 to 200 characters/);
 });
 
 test('upstream failure returns a controlled fallback response', async (t) => {

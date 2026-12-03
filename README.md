@@ -14,8 +14,8 @@ npm run check
 npm run build
 ```
 
-No dependencies or compilation are required. Use Node 24 in production.
-The default port is 7100. Set `PORT` or pass `--port` to override it.
+No dependencies or compilation are required. The existing container deployment
+uses Node 24. The default port is 7100. Set `PORT` or pass `--port` to override it.
 
 ## Features
 
@@ -34,7 +34,7 @@ The page uses the same "Midnight Dojo" design as the calculators, timer, and blo
 that share this domain (served from `sites/jiujitsutools` in the BjjChat
 repository): near-black surfaces, gold accent, Bebas Neue headings, DM Sans body
 text, and the same header, navigation, and footer. The tokens at the top of the
-`<style>` block in `index.html` mirror that site's `globals.css`. Change the
+`<style>` block in `public/index.html` mirror that site's `globals.css`. Change the
 palette, fonts, header, or footer in both places together so the domain keeps
 reading as one website.
 
@@ -51,19 +51,53 @@ shows a direct YouTube search link immediately. Embedded search is best effort:
 YouTube can block server requests or change its page format. A failed search
 leaves the direct link usable without cycling through public gateways.
 
-The Node server serves an explicit list of public assets. It never exposes Git
-metadata, package files, deployment files, or server source.
+The Node server serves an explicit list of public assets from `public/`. It never
+exposes Git metadata, package files, deployment files, or server source. Vercel
+uses the same directory as its static output and `api/search.js` for video search.
+
+## GitLab, Vercel, and Linear releases
+
+GitHub remains the source for reviewed changes. The hourly mirror on jocasta copies
+this repository to [eric/JudoThrowsReference](https://gitlab.lab.ericgrill.com/eric/JudoThrowsReference),
+GitLab project 213. A pipeline for protected `main` runs the tests and syntax checks,
+deploys that commit to the Vercel project `jiujitsutools-reference`, checks the home
+page, browser script, and video API validation, then creates a completed release in
+[Jiu Jitsu Tools Production](https://linear.app/chainbytes/pipeline/jiu-jitsu-tools-production/releases).
+Each Linear release includes the Vercel deployment and GitLab pipeline links.
+
+The existing GitHub to DigitalOcean deployment and the public `jiujitsutools.com`
+DNS remain unchanged. The Vercel project is separate from the BjjChat tools project
+and has no custom domain attached.
+
+Before the first release, GitLab project 213 needs a protected Linux Docker runner
+tagged `jiujitsutools-deploy`. It must not mount the host Docker socket. Add these
+project variables under **Settings > CI/CD > Variables**:
+
+- `VERCEL_TOKEN`: a durable token scoped to `jiujitsutools-reference` in the
+  `eric-grills-projects-3fe3aef7` team.
+- `LINEAR_ACCESS_KEY`: the access key shown by **Jiu Jitsu Tools Production** in
+  Linear's release settings.
+
+For both variables, use **Masked and hidden**, enable **Protect variable**, disable
+variable expansion, and leave the environment scope as `*`. Keep `main` protected
+and pipeline debug tracing disabled. Until both variables exist, verification fails
+with the missing variable name and no deployment occurs.
+
+Later mirrored pushes to `main` release automatically. If `linear_release` fails,
+retry that job while its deployment artifact is available; this does not redeploy.
+Re-running an older `production` job publishes that older commit as a rollback.
 
 ## Structure
 
 ```text
-index.html             markup, design system, and public metadata
-src/throws.js          the 68-throw catalog
-src/main.js            interface, notes, and video search
-server.js              public asset server and bounded search endpoint
-favicon.svg            site icon
-robots.txt             crawler instructions
-sitemap.xml            canonical homepage sitemap
+public/index.html      markup, design system, and public metadata
+public/src/throws.js   the 68-throw catalog
+public/src/main.js     interface, notes, and video search
+public/               site icon, crawler instructions, and sitemap
+api/search.js          Vercel Node function for video search
+lib/search.js          shared bounded YouTube search handler
+server.js              public asset server for the existing container deployment
+vercel.json            security headers for Vercel responses
 tests/                 dependency-free browser logic and HTTP tests
 docs/launch-plan.md    bounded implementation and verification plan
 ```

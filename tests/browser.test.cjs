@@ -14,7 +14,7 @@ function appHarness({ fetcher = async () => { throw new Error('offline'); }, sto
   const localStorage = storage || { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: (key) => values.delete(key) };
   const THROWS = [{ id: 'seoi', name: 'Seoi-nage', en: 'Shoulder throw', kanji: '背負投', set: 'Set 1', type: 'Hand', desc: 'Description', tips: ['Tip'] }];
   const context = { THROWS, SETS: ['Set 1'], document: { querySelector: element }, localStorage, Map, Number, AbortController, setTimeout, clearTimeout, fetch: fetcher };
-  const source = fs.readFileSync(path.join(__dirname, '../src/main.js'), 'utf8').replace(/^import .*;\n/, '').split('// ---------- wiring ----------')[0];
+  const source = fs.readFileSync(path.join(__dirname, '../public/src/main.js'), 'utf8').replace(/^import .*;\n/, '').split('// ---------- wiring ----------')[0];
   vm.createContext(context);
   vm.runInContext(source + '\nglobalThis.app = { renderDetail, searchVideos, findVideos, readSaved, getIndex: () => currentIndex };', context);
   return { app: context.app, element, values };
@@ -88,7 +88,7 @@ test('quota failures keep the latest session note instead of returning an old sa
 });
 
 test('homepage shares the site design: tokens, fonts, and navigation to every tool', () => {
-  const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
   for (const token of ['--background:#0A0A0B', '--card:#141416', '--primary:#D4A853', '--foreground:#F9F6F1']) {
     assert.ok(html.includes(token), `missing shared design token ${token}`);
   }
@@ -100,6 +100,6 @@ test('homepage shares the site design: tokens, fonts, and navigation to every to
     }
   }
   assert.doesNotMatch(html, /style="(?!position:absolute")/, 'use design-system classes instead of inline styles');
-  const script = fs.readFileSync(path.join(__dirname, '../src/main.js'), 'utf8');
+  const script = fs.readFileSync(path.join(__dirname, '../public/src/main.js'), 'utf8');
   assert.doesNotMatch(script, /style="/, 'use design-system classes instead of inline styles');
 });

@@ -3,5 +3,6 @@ test
 tests
 deploy
 node_modules
+.vercel
 .lavish
 *.log
