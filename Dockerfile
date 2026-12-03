@@ -1,7 +1,8 @@
 FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
 WORKDIR /app
-COPY --chown=node:node package.json server.js index.html favicon.svg robots.txt sitemap.xml ./
-COPY --chown=node:node src ./src
+COPY --chown=node:node package.json server.js ./
+COPY --chown=node:node lib ./lib
+COPY --chown=node:node public ./public
 USER node
 ENV NODE_ENV=production PORT=7100
 EXPOSE 7100

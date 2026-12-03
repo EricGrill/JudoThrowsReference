@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check server.js && node --check src/main.js && node --check src/throws.js",
+    "check": "node --check server.js && node --check lib/search.js && node --check api/search.js && node --check public/src/main.js && node --check public/src/throws.js",
     "build": "npm run check"
   }
 }

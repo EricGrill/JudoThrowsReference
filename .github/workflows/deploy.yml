@@ -68,7 +68,7 @@ jobs:
           for attempt in $(seq 1 10); do
             if curl --fail --silent --show-error --max-time 20 \
               "https://jiujitsutools.com/?release=$RELEASE" -o "$response" \
-              && cmp -s index.html "$response"; then
+              && cmp -s public/index.html "$response"; then
               matched=true
               break
             fi

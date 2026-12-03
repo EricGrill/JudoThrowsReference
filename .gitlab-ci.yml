@@ -1,0 +1,107 @@
+stages:
+  - verify
+  - deploy
+  - release
+
+workflow:
+  rules:
+    - if: '$CI_PROJECT_ID == "213" && $CI_COMMIT_BRANCH == "main" && $CI_COMMIT_REF_PROTECTED == "true" && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")'
+    - when: never
+
+default:
+  image: node:24-bookworm-slim
+  tags:
+    - jiujitsutools-deploy
+
+verify:
+  stage: verify
+  script:
+    - test ! -S /var/run/docker.sock
+    - npm test
+    - npm run check
+    - npm run build
+    - if [ -z "${VERCEL_TOKEN:-}" ]; then echo "Missing protected VERCEL_TOKEN CI/CD variable" >&2; exit 1; fi
+    - if [ -z "${LINEAR_ACCESS_KEY:-}" ]; then echo "Missing protected LINEAR_ACCESS_KEY CI/CD variable" >&2; exit 1; fi
+
+production:
+  stage: deploy
+  needs: [verify]
+  resource_group: jiujitsutools-production
+  interruptible: false
+  environment:
+    name: production
+    url: https://jiujitsutools-reference.vercel.app
+  artifacts:
+    expire_in: 7 days
+    paths:
+      - deployment-url.txt
+  script:
+    - test ! -S /var/run/docker.sock
+    - export VERCEL_ORG_ID=team_D3S3yAsWdjs32faa9rgbVp4N
+    - export VERCEL_PROJECT_ID=prj_n0IdaOdrmwdLLEHscDSaFaWHRn52
+    - npx --yes vercel@68.0.0 deploy --prod --yes --scope eric-grills-projects-3fe3aef7 --token "$VERCEL_TOKEN" --meta source=gitlab --meta gitlabProjectId="$CI_PROJECT_ID" --meta gitlabCommitSha="$CI_COMMIT_SHA" > deployment-url.txt
+    - grep -Ex 'https://[a-z0-9-]+[.]vercel[.]app' deployment-url.txt
+    - |
+      node --input-type=module <<'JS'
+      import { readFileSync } from 'node:fs';
+      const baseUrl = readFileSync('deployment-url.txt', 'utf8').trim();
+      for (const route of ['/', '/src/main.js']) {
+        const response = await fetch(new URL(route, baseUrl), {
+          redirect: 'error',
+          signal: AbortSignal.timeout(15000),
+        });
+        if (response.status !== 200) {
+          throw new Error(`${route} smoke check returned HTTP ${response.status}`);
+        }
+        if (response.headers.get('x-content-type-options') !== 'nosniff') {
+          throw new Error(`${route} is missing the nosniff header`);
+        }
+        await response.body?.cancel();
+      }
+      const api = await fetch(new URL('/api/search', baseUrl), {
+        redirect: 'error',
+        signal: AbortSignal.timeout(15000),
+      });
+      if (api.status !== 400) {
+        throw new Error(`Video API smoke check returned HTTP ${api.status}`);
+      }
+      await api.body?.cancel();
+      JS
+
+linear_release:
+  stage: release
+  needs: [production]
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "0"
+    LINEAR_VCS_PROVIDER: gitlab
+  script:
+    - test ! -S /var/run/docker.sock
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates curl git
+    - test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
+    - |
+      case "$(uname -m)" in
+        x86_64)
+          asset=linear-release-linux-x64
+          digest=627446ddbeaf6223450a237dd54ccc1a4369c1430c258e8d22c92695b1d1c499
+          ;;
+        aarch64)
+          asset=linear-release-linux-arm64
+          digest=6f19811ae256095440a9b522ec95f56d6cef4499c2031be91d2d7fd34e062c4b
+          ;;
+        *)
+          echo "Unsupported release runner architecture" >&2
+          exit 1
+          ;;
+      esac
+      curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+        "https://github.com/linear/linear-release/releases/download/v0.18.1/$asset" \
+        --output linear-release
+      printf '%s  linear-release\n' "$digest" | sha256sum --check
+      chmod +x linear-release
+    - |
+      ./linear-release sync --release-version="$CI_COMMIT_SHA" \
+        --name="Jiu Jitsu Tools Production $CI_COMMIT_SHORT_SHA" \
+        --link="Vercel deployment=$(cat deployment-url.txt)" \
+        --link="GitLab pipeline=$CI_PIPELINE_URL"
