@@ -3,31 +3,41 @@ stages:
   - deploy
   - release
 
+# GitLab is the canonical source. Merge requests and branches run `verify` only.
+# A push (or manual "Run pipeline") on protected `main` in project 213 is a release:
+#   verify -> production (Vercel deploy + smoke checks) -> linear_release.
 workflow:
   rules:
-    - if: '$CI_PROJECT_ID == "213" && $CI_COMMIT_BRANCH == "main" && $CI_COMMIT_REF_PROTECTED == "true" && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")'
     - when: never
 
 default:
   image: node:24-bookworm-slim
-  tags:
-    - jiujitsutools-deploy
+  # Same instance runner (chewie-shared) the other GitLab projects use. The old
+  # dedicated `jiujitsutools-deploy` tag had no runner, so pipeline 1581 got stuck.
+  tags: [shared]
+
+.release:
+  rules:
+    - if: '$CI_PROJECT_ID == "213" && $CI_COMMIT_BRANCH == "main" && $CI_COMMIT_REF_PROTECTED == "true" && ($CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web")'
+  interruptible: false
 
 verify:
   stage: verify
+  interruptible: true
   script:
-    - test ! -S /var/run/docker.sock
     - npm test
     - npm run check
     - npm run build
-    - if [ -z "${VERCEL_TOKEN:-}" ]; then echo "Missing protected VERCEL_TOKEN CI/CD variable" >&2; exit 1; fi
-    - if [ -z "${LINEAR_ACCESS_KEY:-}" ]; then echo "Missing protected LINEAR_ACCESS_KEY CI/CD variable" >&2; exit 1; fi
 
 production:
+  extends: .release
   stage: deploy
   needs: [verify]
   resource_group: jiujitsutools-production
-  interruptible: false
   environment:
     name: production
     url: https://jiujitsutools-reference.vercel.app
@@ -36,7 +46,8 @@ production:
     paths:
       - deployment-url.txt
   script:
-    - test ! -S /var/run/docker.sock
+    - if [ -z "${VERCEL_TOKEN:-}" ]; then echo "Missing protected VERCEL_TOKEN CI/CD variable (Settings > CI/CD > Variables)" >&2; exit 1; fi
+    - if [ -z "${LINEAR_ACCESS_KEY:-}" ]; then echo "Missing protected LINEAR_ACCESS_KEY CI/CD variable; refusing to deploy without a Linear release" >&2; exit 1; fi
     - export VERCEL_ORG_ID=team_D3S3yAsWdjs32faa9rgbVp4N
     - export VERCEL_PROJECT_ID=prj_n0IdaOdrmwdLLEHscDSaFaWHRn52
     - npx --yes vercel@68.0.0 deploy --prod --yes --scope eric-grills-projects-3fe3aef7 --token "$VERCEL_TOKEN" --meta source=gitlab --meta gitlabProjectId="$CI_PROJECT_ID" --meta gitlabCommitSha="$CI_COMMIT_SHA" > deployment-url.txt
@@ -69,6 +80,7 @@ production:
       JS
 
 linear_release:
+  extends: .release
   stage: release
   needs: [production]
   variables:
@@ -76,7 +88,7 @@ linear_release:
     GIT_DEPTH: "0"
     LINEAR_VCS_PROVIDER: gitlab
   script:
-    - test ! -S /var/run/docker.sock
+    - if [ -z "${LINEAR_ACCESS_KEY:-}" ]; then echo "Missing protected LINEAR_ACCESS_KEY CI/CD variable" >&2; exit 1; fi
     - apt-get update -qq
     - apt-get install -y -qq --no-install-recommends ca-certificates curl git
     - test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"

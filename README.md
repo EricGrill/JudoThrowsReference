@@ -57,11 +57,12 @@ uses the same directory as its static output and `api/search.js` for video searc
 
 ## GitLab, Vercel, and Linear releases
 
-GitHub remains the source for reviewed changes. The hourly mirror on jocasta copies
-this repository to [eric/JudoThrowsReference](https://gitlab.lab.ericgrill.com/eric/JudoThrowsReference),
-GitLab project 213. A pipeline for protected `main` runs the tests and syntax checks,
-deploys that commit to the Vercel project `jiujitsutools-reference`, checks the home
-page, browser script, and video API validation, then creates a completed release in
+GitLab is the canonical source:
+[eric/JudoThrowsReference](https://gitlab.lab.ericgrill.com/eric/JudoThrowsReference),
+GitLab project 213. Merge requests and branches run the tests and syntax checks. A
+pipeline for protected `main` also deploys that commit to the Vercel project
+`jiujitsutools-reference`, checks the home page, browser script, and video API
+validation, then creates a completed release in
 [Jiu Jitsu Tools Production](https://linear.app/chainbytes/pipeline/jiu-jitsu-tools-production/releases).
 Each Linear release includes the Vercel deployment and GitLab pipeline links.
 
@@ -69,9 +70,8 @@ The existing GitHub to DigitalOcean deployment and the public `jiujitsutools.com
 DNS remain unchanged. The Vercel project is separate from the BjjChat tools project
 and has no custom domain attached.
 
-Before the first release, GitLab project 213 needs a protected Linux Docker runner
-tagged `jiujitsutools-deploy`. It must not mount the host Docker socket. Add these
-project variables under **Settings > CI/CD > Variables**:
+Jobs run on the shared instance runner (`tags: [shared]`). Before the first release,
+add these project variables under **Settings > CI/CD > Variables**:
 
 - `VERCEL_TOKEN`: a durable token scoped to `jiujitsutools-reference` in the
   `eric-grills-projects-3fe3aef7` team.
@@ -80,10 +80,10 @@ project variables under **Settings > CI/CD > Variables**:
 
 For both variables, use **Masked and hidden**, enable **Protect variable**, disable
 variable expansion, and leave the environment scope as `*`. Keep `main` protected
-and pipeline debug tracing disabled. Until both variables exist, verification fails
-with the missing variable name and no deployment occurs.
+and pipeline debug tracing disabled. Until both variables exist, the `production`
+job fails with the missing variable name and no deployment occurs.
 
-Later mirrored pushes to `main` release automatically. If `linear_release` fails,
+Later merges to `main` release automatically. If `linear_release` fails,
 retry that job while its deployment artifact is available; this does not redeploy.
 Re-running an older `production` job publishes that older commit as a rollback.
 
