@@ -15,7 +15,7 @@ workflow:
     - when: never
 
 default:
-  image: node:24-bookworm-slim
+  image: node:24-bookworm  # includes git, which tests/receive.test.cjs needs
   # Same instance runner (chewie-shared) the other GitLab projects use. The old
   # dedicated `jiujitsutools-deploy` tag had no runner, so pipeline 1581 got stuck.
   tags: [shared]
