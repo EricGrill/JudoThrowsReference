@@ -62,13 +62,13 @@ Run the rounds in this order. The rep targets are starting points: if your entri
 3. **Rounds 7–8: moving.** Partner only. Uke takes a step every few seconds; you enter on the step. Aim for 6–8 reps a round. Without a partner, repeat the static rounds with an extra step before each entry.
 4. **Rounds 9–10: speed sets.** Three fast entries in a row, a short pause, repeat. Aim for 4–5 sets of three. Stop when your form breaks, not when the timer does.
 
-Use the 20-second rest to shake out your grips and, with a partner, to say one thing that felt off. Switch tori and uke every round, so each of you gets five working rounds.
+Use the 20-second rest to shake out your grips and, with a partner, to say one thing that felt off. With a partner, switch tori and uke every round, so each of you gets five working rounds.
 
-Three times a week, that's around 300 entries of one throw. Do the block early in a session, before you're tired, or as the warm-up before takedown rounds.
+Solo, three times a week, the block adds up to around 300 entries of one throw. With a partner it's about half that each, and every rep has a real body in front of you. Do the block early in a session, before you're tired, or as the warm-up before takedown rounds.
 
 ## Solo: band setup
 
-A band lets you do rounds 2 to 6 at home.
+A band lets you do the static rounds (3 to 6) at home, and the shadow rounds need nothing at all.
 
 **What you need:** two light or medium resistance bands with handles, or one long loop band. Many people tie old gi sleeves or belt ends to the band so they can grip cloth instead of plastic handles.
 
