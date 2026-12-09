@@ -247,6 +247,25 @@ menuBtn.addEventListener("click", () => {
 $("#year").textContent = String(new Date().getFullYear());
 
 // ---------- init ----------
+// Links such as /#seoi-nage (used by the Gokyo chart) open that throw directly.
+function throwFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const idx = THROWS.findIndex((t) => t.id === id);
+  return idx < 0 ? null : idx;
+}
+const linked = throwFromHash();
+if (linked !== null) {
+  currentIndex = linked;
+  writeSaved("gokyo.index", String(linked));
+}
+window.addEventListener("hashchange", () => {
+  const idx = throwFromHash();
+  if (idx === null || idx === currentIndex) return;
+  filterEl.value = "";
+  buildOptions();
+  selectThrow(THROWS[idx].id);
+});
+
 buildOptions();
 renderDetail();
 updateQueryPreview();
