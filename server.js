@@ -36,8 +36,10 @@ const MIME = {
 // Only these files are public. Repository files and server code are never served.
 const PUBLIC_FILES = new Set([
   "/index.html", "/src/main.js", "/src/throws.js", "/favicon.svg",
-  "/robots.txt",
+  "/robots.txt", "/gokyo.html", "/src/site.js",
 ]);
+// Clean URLs for HTML pages; Vercel maps the same paths in vercel.json.
+const ROUTES = { "/": "/index.html", "/gokyo": "/gokyo.html" };
 
 http.createServer((req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -72,7 +74,7 @@ http.createServer((req, res) => {
     res.writeHead(page.status, page.headers);
     return res.end(req.method === "HEAD" ? undefined : page.body);
   }
-  const filePath = urlPath === "/" ? "/index.html" : urlPath;
+  const filePath = ROUTES[urlPath] || urlPath;
   if (!PUBLIC_FILES.has(filePath)) {
     res.writeHead(404);
     return res.end("Not found");

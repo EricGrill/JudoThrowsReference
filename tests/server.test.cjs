@@ -50,6 +50,11 @@ test('public assets and video API preserve their response contract', async (t) =
   const home = await fetch(app.base);
   assert.equal(home.status, 200);
   assert.match(await home.text(), /id="throw-select"/);
+  const chart = await fetch(`${app.base}/gokyo`);
+  assert.equal(chart.status, 200);
+  assert.match(chart.headers.get('content-type'), /text\/html/);
+  assert.match(await chart.text(), /data-throw="seoi-nage"/);
+  assert.equal((await fetch(`${app.base}/src/site.js`)).status, 200);
   const script = await fetch(`${app.base}/src/main.js`);
   assert.equal(script.status, 200);
   assert.match(script.headers.get('content-type'), /javascript/);
