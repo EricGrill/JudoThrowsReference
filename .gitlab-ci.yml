@@ -17,6 +17,7 @@ verify:
   stage: verify
   script:
     - test ! -S /var/run/docker.sock
+    - npm ci
     - npm test
     - npm run check
     - npm run build

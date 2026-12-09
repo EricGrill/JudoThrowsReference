@@ -24,7 +24,7 @@ async function startServer(upstream) {
     },
     __dirname: ROOT, process: { argv: [], env: {} },
     URL, AbortSignal, AbortController, setTimeout, clearTimeout,
-    console: { log() {} }, fetch: upstream,
+    console: { log() {}, error() {} }, fetch: upstream,
   };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8'), context);
   await new Promise((resolve) => server.once('listening', resolve));

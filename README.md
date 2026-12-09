@@ -14,7 +14,8 @@ npm run check
 npm run build
 ```
 
-No dependencies or compilation are required. The existing container deployment
+No runtime dependencies or compilation are required. Run `npm ci` once to install
+the blog-seo-kit checker used by `npm run check:posts` and `npm run build`. The existing container deployment
 uses Node 24. The default port is 7100. Set `PORT` or pass `--port` to override it.
 
 ## Features
@@ -27,6 +28,20 @@ uses Node 24. The default port is 7100. Set `PORT` or pass `--port` to override 
   available for the current page session and the app explains that limitation.
 - Follow the navigation links to the existing timer and calculators. These
   routes are provided by the site's existing service behind the production proxy.
+
+## Blog
+
+`/blog` is served by this app from Markdown files in `content/blog/` (one file
+per post, slug = file name), with `/blog/<slug>`, `/blog/feed.xml` (RSS), and
+`/sitemap.xml` generated from the same files. Posts follow the fleet blog
+contract from [blog-seo-kit](https://github.com/EricGrill/blog-seo-kit):
+`.pages.yml` holds the Pages CMS field list PostForge reads, `STYLE.md` is the
+writing guide, and `npm run check:posts` validates every post's frontmatter
+and the `.pages.yml` field block. Posts with `draft: true` never appear on the
+site, in the feed, or in the sitemap. Cover images live in
+`public/blog/images/`. Rendering is dependency-free (`lib/blog.js`); the page
+header, footer, icons, and design tokens are read from `public/index.html`, so
+the blog always matches the throw reference.
 
 ## Design
 

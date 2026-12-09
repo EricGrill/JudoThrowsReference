@@ -4,6 +4,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const { createSearchHandler } = require("./lib/search");
+const { createBlog } = require("./lib/blog");
 
 function arg(name, fallback) {
   const eq = process.argv.find((a) => a.startsWith(`--${name}=`));
@@ -17,6 +18,7 @@ const PORT = Number(arg("port", process.env.PORT || 7100));
 const HOST = arg("host", "0.0.0.0");
 const ROOT = path.join(__dirname, "public");
 const handleSearch = createSearchHandler(fetch);
+const blog = createBlog(__dirname);
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -34,7 +36,7 @@ const MIME = {
 // Only these files are public. Repository files and server code are never served.
 const PUBLIC_FILES = new Set([
   "/index.html", "/src/main.js", "/src/throws.js", "/favicon.svg",
-  "/robots.txt", "/sitemap.xml",
+  "/robots.txt",
 ]);
 
 http.createServer((req, res) => {
@@ -57,6 +59,18 @@ http.createServer((req, res) => {
       return res.end();
     }
     return handleSearch(req, res);
+  }
+  let page;
+  try {
+    page = blog(urlPath);
+  } catch (err) {
+    console.error(err);
+    res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    return res.end("Server error");
+  }
+  if (page) {
+    res.writeHead(page.status, page.headers);
+    return res.end(req.method === "HEAD" ? undefined : page.body);
   }
   const filePath = urlPath === "/" ? "/index.html" : urlPath;
   if (!PUBLIC_FILES.has(filePath)) {

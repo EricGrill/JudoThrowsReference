@@ -14,5 +14,24 @@
         }
       ]
     }
+  ],
+  "functions": {
+    "api/blog.js": {
+      "includeFiles": "{content/blog/**,public/index.html,public/blog/images/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "/api/blog?path=/blog"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/api/blog?path=/blog/:path*"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/blog?path=/sitemap.xml"
+    }
   ]
 }

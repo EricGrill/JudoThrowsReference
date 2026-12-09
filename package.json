@@ -7,7 +7,11 @@
     "dev": "node server.js",
     "start": "node server.js",
     "test": "node --test tests/*.test.cjs",
-    "check": "node --check server.js && node --check lib/search.js && node --check api/search.js && node --check public/src/main.js && node --check public/src/throws.js",
-    "build": "npm run check"
+    "check": "node --check server.js && node --check lib/search.js && node --check api/search.js && node --check api/blog.js && node --check lib/blog.js && node --check public/src/main.js && node --check public/src/throws.js",
+    "build": "npm run check && npm run check:posts",
+    "check:posts": "blog-seo-kit check content/blog && blog-seo-kit check-pages .pages.yml"
+  },
+  "devDependencies": {
+    "blog-seo-kit": "github:EricGrill/blog-seo-kit#v1"
   }
 }
