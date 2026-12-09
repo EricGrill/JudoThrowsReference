@@ -66,7 +66,7 @@ Two things stand out.
 
 First, someone training twice a week for 15 years has about the same mat time as someone training three times a week for 10 years. Both fit inside the 8 to 15 year range people quote, and that is a big part of why the range is so wide.
 
-Second, training more often shortens the calendar, but not in proportion. The calculator's 8.5 years at four classes a week works out to about 1,630 hours, compared with about 1,170 hours for 12 years at two a week. Part of that is the IBJJF minimum times, which do not shrink however often you train. Part of it is that skill needs time between sessions to settle, and coaches want to see you hold your level over years, not just put in hours.
+Second, training more often shortens the calendar, but not in proportion. The calculator's 8.5 years at four classes a week works out to about 1,630 hours, compared with about 1,150 hours for 12 years at two a week. Doubling your classes cuts the estimate by about 30%, not half. That is a reasonable assumption: skill needs time between sessions to settle, and coaches want to see you hold your level over years, not just put in hours.
 
 ## What actually slows people down
 
@@ -81,6 +81,6 @@ You cannot avoid all of this. You can make breaks shorter: go once a week instea
 
 ## Run your own numbers
 
-Your timeline depends on your belt, your stripes, and how often you actually get to class. Open the [belt calculator](/belt-calculator), pick your current belt and stripes and your real weekly frequency, not the one you hope for, and see what it estimates for each belt from here to black. It also shows the IBJJF minimum times.
+Your timeline depends on your belt, your stripes, and how often you actually get to class. Open the [belt calculator](/belt-calculator), pick your current belt and stripes and your real weekly frequency, not the one you hope for, and see what it estimates for each belt from here to black.
 
 Then try one change. Compare two classes a week with three and see how many months it saves. Whatever the number, your professor makes the final call.
