@@ -45,7 +45,7 @@ Each division starts at a minimum age, and you belong to the oldest division you
 
 The minimum ages come from section 1.3 of the rulebook: Adult 18, Master 1 30, Master 2 36, Master 3 41, Master 4 46, Master 5 51, Master 6 56, Master 7 61. The [2027 changes](https://ibjjf.com/rule-changes-2027) add Master 8 at 66. The rulebook also says there is no maximum age for the adult and master divisions, which is what makes the next section possible.
 
-One quick check: in 2028 everyone moves up a year. If you were born in 1997 or 1991, for example, you sit at the top of your range in 2027 and move into the next division in 2028.
+One quick check: in 2028 everyone moves up a year, and the oldest birth year in each range moves into the next division. If you were born in 1992, for example, you are Master 1 in 2027 and Master 2 in 2028. If you were born in 1987, you go from Master 2 to Master 3.
 
 ## Can you register in a younger division?
 
