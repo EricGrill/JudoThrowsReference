@@ -1,7 +1,7 @@
 ---
 title: "Uchikomi Drills for BJJ: A 10-Minute Entry Rep Plan"
 date: "2026-12-09"
-description: "How to drill throws without throwing every rep: uchikomi variations, a timed 10-minute block, a solo band setup, and where static reps stop helping."
+description: "Uchikomi drills for BJJ: drill throws without throwing every rep, with a timed 10-minute block, a solo band setup, and where static reps stop helping."
 author: "Eric Grill"
 tags:
   - "uchikomi"
@@ -19,7 +19,7 @@ This post gives you a 10-minute block you can set up on our [training timer](/tr
 
 ## What uchikomi is
 
-*Uchikomi* (repetition entries) is the judo drill where *tori*, the person throwing, repeats the entry of a throw while *uke*, the partner, stands still or moves with them. Tori breaks uke's balance (*kuzushi*), turns or steps in (*tsukuri*), and stops at the point where the throw would start (*kake*). Then tori steps back out and goes again.
+*Uchikomi* (repetition entries) is the judo drill where *tori*, the person throwing, repeats the entry of a throw while *uke*, the partner, stands still or moves with them. Tori breaks uke's balance (*kuzushi*), turns or steps in (*tsukuri*), and stops just before the throw itself (*kake*, the execution). Then tori steps back out and goes again.
 
 In BJJ terms: it's the takedown version of drilling a guard pass on a compliant partner. You build the footwork and the grip pattern so they show up without thinking.
 
@@ -53,7 +53,7 @@ Set the [training timer](/training-timer) to **Custom** with these settings:
 - **Rest time:** 20 seconds
 - **Rounds:** 10
 
-That runs for 9 minutes 40 seconds, because there's no rest after the last round. The timer beeps three times when a work round ends, once on a high note when rest ends, and counts down the last 10 seconds of each work round. That last countdown is your cue to finish your final rep cleanly instead of rushing it.
+That runs for 9 minutes 40 seconds, because there's no rest after the last round. The timer beeps three times when a work round ends, once on a high note when rest ends, gives a warning beep with 10 seconds left, then short beeps over the last few seconds of each work round. Those last beeps are your cue to finish your final rep cleanly instead of rushing it.
 
 Run the rounds in this order. The rep targets are starting points: if your entries get sloppy, slow down and do fewer.
 
