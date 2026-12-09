@@ -80,10 +80,14 @@ add these project variables under **Settings > CI/CD > Variables**:
   `eric-grills-projects-3fe3aef7` team.
 - `LINEAR_ACCESS_KEY`: the access key shown by **Jiu Jitsu Tools Production** in
   Linear's release settings.
+- `VERCEL_AUTOMATION_BYPASS_SECRET`: the project's **Protection Bypass for
+  Automation** secret (Vercel > `jiujitsutools-reference` > Settings > Deployment
+  Protection). The project's Vercel Authentication covers its `*.vercel.app` URLs,
+  so the smoke checks get HTTP 401 without it and the job stops before the release.
 
-For both variables, use **Masked and hidden**, enable **Protect variable**, disable
+For these variables, use **Masked and hidden**, enable **Protect variable**, disable
 variable expansion, and leave the environment scope as `*`. Keep `main` protected
-and pipeline debug tracing disabled. Until both variables exist, the `production`
+and pipeline debug tracing disabled. Until `VERCEL_TOKEN` and `LINEAR_ACCESS_KEY` exist, the `production`
 job fails with the missing variable name and no deployment occurs.
 
 Later merges to `main` release automatically. If `linear_release` fails,
