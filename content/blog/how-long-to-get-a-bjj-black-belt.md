@@ -8,11 +8,11 @@ tags:
   - "black belt"
   - "training frequency"
 image: "/blog/images/how-long-to-get-a-bjj-black-belt.png"
-imageAlt: "Jiu Jitsu Tools cover card with the headline How Long to a BJJ Black Belt? 2, 3 or 4 Classes a Week in white on a black background, under a gold Belt Progression label"
+imageAlt: "Jiu Jitsu Tools cover card with the headline How Long to a BJJ Black Belt? 2, 3 or 4 Classes a Week in white on a black background, under a gold Belt Progression · Training Time label"
 draft: true
 ---
 
-Most adults who train steadily take somewhere between 8 and 15 years to get a black belt in Brazilian Jiu-Jitsu. The IBJJF sets a floor of about four and a half years after your first promotion. Past that floor, the biggest factors you control are how often you train and how much time you lose to breaks and injuries.
+How long does it take to get a black belt in BJJ? Most adults who train steadily take somewhere between 8 and 15 years. The IBJJF sets a floor of about four and a half years after your first promotion. Past that floor, the biggest factors you control are how often you train and how much time you lose to breaks and injuries.
 
 This post looks at the whole road, from first class to black belt. If you only want to know when your next belt might come, use the [belt calculator](/belt-calculator).
 
@@ -82,5 +82,7 @@ You cannot avoid all of this. You can make breaks shorter: go once a week instea
 ## Run your own numbers
 
 Your timeline depends on your belt, your stripes, and how often you actually get to class. Open the [belt calculator](/belt-calculator), pick your current belt and stripes and your real weekly frequency, not the one you hope for, and see what it estimates for each belt from here to black.
+
+At high frequencies, the calculator's estimate for a single belt can come out shorter than the IBJJF minimum for that belt. The minimums above still apply, so treat any belt estimate below them as the minimum instead.
 
 Then try one change. Compare two classes a week with three and see how many months it saves. Whatever the number, your professor makes the final call.
