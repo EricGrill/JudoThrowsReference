@@ -48,7 +48,7 @@ test('frontmatter parser reads scalars, booleans, and lists', () => {
   assert.equal(data.draft, false);
   assert.match(body, /^\nOpen with the point/);
   assert.throws(() => parseFrontmatter('no fences'), /frontmatter/);
-  assert.throws(() => parseFrontmatter('---\na: 1\na: 2\n---\n'), /duplicate/);
+  assert.throws(() => parseFrontmatter('---\na: x\na: y\n---\n'), /duplicate/);
 });
 
 test('markdown renders headings, lists, links, and escapes HTML', () => {
@@ -82,7 +82,72 @@ test('drafts, handoff notes, and non-markdown files stay unpublished', () => {
 
 test('a post missing a required field fails loudly', () => {
   const dir = fixtureSite({ 'broken.md': post().replace(/imageAlt: .*\n/, '') });
-  assert.throws(() => loadPosts(path.join(dir, 'content', 'blog')), /imageAlt/);
+  assert.throws(() => loadPosts(path.join(dir, 'content', 'blog'), { strict: true }), /imageAlt/);
+});
+
+test('frontmatter comments are stripped, not kept in the value', () => {
+  const { data } = parseFrontmatter(`---
+author: Eric Grill # site owner
+image: "/blog/images/seoi.png" # cover
+imageAlt: 'It''s a cover' # alt
+date: 2026-12-05
+draft: false # still writing
+tags: # topics
+  - judo # first
+  - "takedowns"
+keywords: ["a, b", c]
+---
+`);
+  assert.equal(data.author, 'Eric Grill');
+  assert.equal(data.image, '/blog/images/seoi.png');
+  assert.equal(data.imageAlt, "It's a cover");
+  assert.equal(data.date, '2026-12-05');
+  assert.equal(data.draft, false);
+  assert.deepEqual(data.tags, ['judo', 'takedowns']);
+  assert.deepEqual(data.keywords, ['a, b', 'c']);
+});
+
+test('frontmatter the reader does not understand is rejected, not misread', () => {
+  const bad = [
+    'description: >-\n  folded\n  text',
+    'description: |\n  literal',
+    'description: plain\n  continued',
+    'title: "unterminated',
+    'title: "closed" trailing',
+    'title: a: b',
+    'title: &anchor x',
+    'title: *alias',
+    'title: !tag x',
+    'title: {a: 1}',
+    'title: 12',
+    'nested:\n  key: value',
+    'tags:\n  - [a]',
+  ];
+  for (const fm of bad) {
+    assert.throws(() => parseFrontmatter(`---\n${fm}\n---\n`), /unsupported|list item/, fm);
+  }
+});
+
+test('a bad post is skipped at runtime so the blog and sitemap stay up', () => {
+  const dir = fixtureSite({
+    'seoi-nage-for-bjj.md': post(),
+    'folded.md': post().replace(/^description: .*$/m, 'description: >-\n  folded\n  text'),
+  });
+  const errors = [];
+  const original = console.error;
+  console.error = (msg) => errors.push(msg);
+  try {
+    const blog = createBlog(dir);
+    for (const route of ['/blog', '/blog/feed.xml', '/sitemap.xml', '/blog/seoi-nage-for-bjj']) {
+      assert.equal(blog(route).status, 200, route);
+    }
+    assert.equal(blog('/blog/folded').status, 404);
+    assert.doesNotMatch(blog('/sitemap.xml').body, /folded/);
+  } finally {
+    console.error = original;
+  }
+  assert.ok(errors.some((m) => /skipping folded\.md/.test(m)));
+  assert.throws(() => loadPosts(path.join(dir, 'content', 'blog'), { strict: true }), /unsupported/);
 });
 
 test('blog pages share the site chrome and carry SEO metadata', () => {
@@ -115,8 +180,21 @@ test('blog pages share the site chrome and carry SEO metadata', () => {
   assert.match(sitemap, /<loc>https:\/\/jiujitsutools.com\/blog\/seoi-nage-for-bjj<\/loc><lastmod>2026-12-05<\/lastmod>/);
 });
 
+test('every committed post reads the same here as in the YAML parser the post checker uses', () => {
+  const YAML = require('yaml');
+  const dir = path.join(ROOT, 'content', 'blog');
+  const files = fs.readdirSync(dir).filter((n) => n.endsWith('.md') && !n.endsWith('.handoff.md') && n.toLowerCase() !== 'readme.md');
+  assert.ok(files.length >= 1);
+  for (const name of files) {
+    const text = fs.readFileSync(path.join(dir, name), 'utf8');
+    const ours = parseFrontmatter(text, name).data;
+    const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text.replace(/^\uFEFF/, ''))[1];
+    assert.deepEqual(ours, YAML.parse(fm), name);
+  }
+});
+
 test('every committed post loads and its cover image exists', () => {
-  const posts = loadPosts(path.join(ROOT, 'content', 'blog'));
+  const posts = loadPosts(path.join(ROOT, 'content', 'blog'), { strict: true });
   assert.ok(posts.length >= 1);
   for (const p of posts) {
     if (p.image.startsWith('/blog/images/')) {

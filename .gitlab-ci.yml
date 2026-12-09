@@ -46,7 +46,7 @@ production:
       node --input-type=module <<'JS'
       import { readFileSync } from 'node:fs';
       const baseUrl = readFileSync('deployment-url.txt', 'utf8').trim();
-      for (const route of ['/', '/src/main.js']) {
+      for (const route of ['/', '/src/main.js', '/blog', '/sitemap.xml']) {
         const response = await fetch(new URL(route, baseUrl), {
           redirect: 'error',
           signal: AbortSignal.timeout(15000),
