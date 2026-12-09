@@ -128,6 +128,8 @@ svg.icon{width:1rem;height:1rem;flex-shrink:0;fill:none;stroke:currentColor;stro
 .stats li{padding:.375rem .75rem;border:1px solid var(--border);border-radius:999px;background:var(--card);
   font-size:.875rem;color:var(--muted-foreground)}
 .stats strong{color:var(--primary);font-weight:700}
+.stats a{color:inherit}
+.chart-link{margin-top:1.25rem}
 
 /* ---------- cards and fields ---------- */
 .card{min-width:0;background:var(--card);border:1px solid rgba(212,168,83,.1);border-radius:var(--radius);padding:1.5rem}
@@ -282,10 +284,11 @@ main{flex:1}
       <h1 class="display">The 68 Throws of Kodokan Judo</h1>
       <p class="lede">Pick a throw, add your context, and watch it done. Keep your own notes as you study.</p>
       <ul class="stats">
-        <li><strong>40</strong> Gokyo throws</li>
+        <li><a href="/gokyo"><strong>40</strong> Gokyo throws</a></li>
         <li><strong>8</strong> preserved</li>
         <li><strong>20</strong> newly accepted</li>
       </ul>
+      <p class="chart-link"><a class="btn" href="/gokyo">View the Gokyo chart of all 40 throws</a></p>
     </div>
   </section>
 
@@ -345,6 +348,7 @@ main{flex:1}
       <h2 class="display">Tools</h2>
       <ul>
         <li><a href="/">Throw Reference</a></li>
+        <li><a href="/gokyo">Gokyo Chart (40 throws)</a></li>
         <li><a href="/belt-calculator">Belt Calculator</a></li>
         <li><a href="/competition-weight">Competition Weight</a></li>
         <li><a href="/training-timer">Training Timer</a></li>
