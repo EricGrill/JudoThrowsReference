@@ -80,6 +80,42 @@ test('drafts, handoff notes, and non-markdown files stay unpublished', () => {
   assert.doesNotMatch(blog('/sitemap.xml').body, /hidden-draft/);
 });
 
+test('YAML boolean and null spellings read the way the post checker reads them', () => {
+  const YAML = require('yaml');
+  for (const v of ['true', 'True', 'TRUE', 'false', 'False', 'FALSE', 'null', 'Null', 'NULL', '~']) {
+    const fm = `draft: ${v}\ncanonical: ${v}`;
+    assert.deepEqual(parseFrontmatter(`---\n${fm}\n---\n`).data, YAML.parse(fm), v);
+  }
+  for (const v of ['.inf', '-.inf', '+.Inf', '.INF', '.nan', '.NaN', '.NAN']) {
+    assert.throws(() => parseFrontmatter(`---\ntitle: ${v}\n---\n`), /unsupported/, v);
+  }
+});
+
+test('a draft: True post is skipped, and a non-boolean draft is rejected', () => {
+  const dir = fixtureSite({
+    'seoi-nage-for-bjj.md': post(),
+    'capital-draft.md': post('draft: True\n'),
+    'upper-draft.md': post('draft: TRUE\n'),
+    'string-draft.md': post('draft: yes\n'),
+  });
+  const errors = [];
+  const original = console.error;
+  console.error = (msg) => errors.push(msg);
+  try {
+    const posts = loadPosts(path.join(dir, 'content', 'blog'));
+    assert.deepEqual(posts.map((p) => p.slug), ['seoi-nage-for-bjj']);
+    const blog = createBlog(dir);
+    for (const slug of ['capital-draft', 'upper-draft', 'string-draft']) {
+      assert.equal(blog(`/blog/${slug}`).status, 404, slug);
+      for (const route of ['/blog', '/blog/feed.xml', '/sitemap.xml']) assert.doesNotMatch(blog(route).body, new RegExp(slug), route);
+    }
+  } finally {
+    console.error = original;
+  }
+  assert.ok(errors.some((m) => /skipping string-draft\.md: .*draft must be true or false/.test(m)));
+  assert.throws(() => loadPosts(path.join(dir, 'content', 'blog'), { strict: true }), /draft must be true or false/);
+});
+
 test('a post missing a required field fails loudly', () => {
   const dir = fixtureSite({ 'broken.md': post().replace(/imageAlt: .*\n/, '') });
   assert.throws(() => loadPosts(path.join(dir, 'content', 'blog'), { strict: true }), /imageAlt/);
