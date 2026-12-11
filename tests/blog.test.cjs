@@ -64,6 +64,63 @@ test('markdown renders headings, lists, links, and escapes HTML', () => {
   assert.equal(headings.length, 2);
 });
 
+test('pipe tables render semantic headers, inline links, and a keyboard-scrollable region', () => {
+  const { html } = renderMarkdown('Compare sizes.\n| Size | [Brand](https://example.com/chart) |\n| :--- | ---: |\n| **M1** | 130–140 cm |\n| M2 | 140–150 cm |\n\n## Fit check\n\nTry it on.');
+  assert.match(html, /<p>Compare sizes\.<\/p>\n<div class="table-scroll" role="region" aria-label="Scrollable comparison table" tabindex="0">/);
+  assert.match(html, /<thead><tr><th scope="col">Size<\/th><th scope="col"><a href="https:\/\/example.com\/chart" rel="noopener">Brand<\/a><\/th><\/tr><\/thead>/);
+  assert.match(html, /<tbody><tr><td><strong>M1<\/strong><\/td><td>130–140 cm<\/td><\/tr><tr><td>M2<\/td><td>140–150 cm<\/td><\/tr><\/tbody>/);
+  assert.match(html, /<\/table><\/div>\n<h2 id="fit-check">Fit check<\/h2>/);
+});
+
+test('table cells escape HTML and unsafe URLs while preserving escaped pipes', () => {
+  const { html } = renderMarkdown('| <script> | Link |\n| --- | --- |\n| <img src=x onerror=alert(1)> | [bad](javascript:evil) |\n| a \\| b | `x < y` |');
+  assert.doesNotMatch(html, /<script>|<img|href="javascript:/);
+  assert.match(html, /&lt;script&gt;/);
+  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt;/);
+  assert.match(html, /<a href="#">bad<\/a>/);
+  assert.match(html, /<td>a \| b<\/td><td><code>x &lt; y<\/code><\/td>/);
+});
+
+test('malformed tables remain prose and tables stop at a mismatched row or other block', () => {
+  for (const md of ['| Size | Brand |\n| --- |', '| Size | Brand |\n| text | --- |', '| Ordinary | prose |']) {
+    assert.doesNotMatch(renderMarkdown(md).html, /<table>/);
+  }
+  const { html } = renderMarkdown('| Size | Brand |\n| --- | --- |\n| M1 | Small |\n| M2 | Extra | Cell |\n\n- After table');
+  assert.match(html, /<\/table><\/div>\n<p>\| M2 \| Extra \| Cell \|<\/p>\n<ul>/);
+  const fenced = renderMarkdown('```md\n| A | B |\n| --- | --- |\n```').html;
+  assert.doesNotMatch(fenced, /<table>/);
+  assert.match(fenced, /<pre><code/);
+});
+
+test('kids sizing article renders all seven comparison rows and stays hidden while a draft', () => {
+  const name = 'kids-bjj-gi-size-chart.md';
+  const raw = fs.readFileSync(path.join(ROOT, 'content', 'blog', name), 'utf8');
+  if (parseFrontmatter(raw).data.draft === true) {
+    const live = createBlog(ROOT);
+    assert.equal(live('/blog/kids-bjj-gi-size-chart').status, 404);
+    for (const route of ['/blog', '/blog/feed.xml', '/sitemap.xml']) {
+      assert.doesNotMatch(live(route).body, /kids-bjj-gi-size-chart/);
+    }
+  }
+  const dir = fixtureSite({ [name]: raw.replace('draft: true', 'draft: false') });
+  try {
+    const page = createBlog(dir)('/blog/kids-bjj-gi-size-chart');
+    assert.equal(page.status, 200);
+    const table = /<table>([\s\S]*?)<\/table>/.exec(page.body)[1];
+    assert.equal((table.match(/<th scope="col">/g) || []).length, 5);
+    assert.equal((table.match(/<tr>/g) || []).length, 8);
+    for (const size of ['M000', 'M00', 'M0', 'M1', 'M2', 'M3', 'M4']) {
+      assert.ok(table.includes(`<tr><td>${size}</td>`), size);
+    }
+    assert.equal((table.match(/<a href="https:/g) || []).length, 4);
+    assert.match(page.body, /href="\/gi-size-calculator"/);
+    assert.match(page.body, /currently covers adult sizes only/);
+    assert.match(page.body, /href="https:\/\/bjjchat.com\/schools"/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('drafts, handoff notes, and non-markdown files stay unpublished', () => {
   const dir = fixtureSite({
     'seoi-nage-for-bjj.md': post(),
