@@ -61,7 +61,11 @@ and conditioning, belt progression, and getting started at a gym.
   and checklists, and **bold** sparingly.
 - Supported Markdown: headings, paragraphs, bulleted and numbered lists,
   links, images, block quotes, inline code, code blocks, bold, italics, and
-  horizontal rules. Tables and raw HTML are not rendered.
+  horizontal rules, and pipe tables. Tables require leading and trailing `|`
+  on every row, a `| --- | --- |` delimiter row, and the same number of cells
+  in each row. Escape literal pipes inside cells as `\|`. Tables scroll
+  horizontally on small screens; alignment markers are accepted but all
+  cells render left-aligned. Raw HTML is not rendered.
 
 ## Before you open a PR
 
