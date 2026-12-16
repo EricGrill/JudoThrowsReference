@@ -61,7 +61,7 @@ The IBJJF [Graduation System](https://ibjjf.com/graduation-system) (English PDF 
 
 Each colored belt from white to brown has up to four degrees, usually called stripes. The PDF leaves stripes to the professor: "Up until the Brown Belt, the adoption of the IBJJF Degree System is at the professor's discretion" (Article 4.1.3).
 
-Black belt has six degrees, and the IBJJF certifies each one after a fixed number of years of activity. The 10th degree "was given only to the pioneers of Brazilian Jiu-Jitsu": Carlos, Oswaldo, George, Gastão and Helio Gracie.
+Black belt has six degrees, and each degree has a minimum number of years of activity before the IBJJF certifies it (Article 4.1.5). The 10th degree "was given only to the pioneers of Brazilian Jiu-Jitsu": Carlos, Oswaldo, George, Gastão and Helio Gracie.
 
 For adults, the IBJJF also sets minimum times at each belt (Article 3.1.3):
 
