@@ -38,7 +38,7 @@ The colors of the dan belts are close to universal ([Rank in judo, Wikipedia](ht
 The kyu colors depend on your country and federation. Some examples from the same Wikipedia page:
 
 - **The common international order**, which Wikipedia attributes to the IJF (International Judo Federation): white (6th kyu), yellow, orange, green, blue, brown (1st kyu), then black.
-- **Japan:** adults traditionally use few colors. White covers the lower kyu grades and brown covers 3rd to 1st kyu.
+- **Japan:** adults traditionally use few colors. The lower kyu grades are mostly white, and brown covers 3rd to 1st kyu.
 - **Brazil:** white, grey, blue, yellow, orange, green, purple, brown, then black.
 - **Austria:** 11 kyu grades instead of 6.
 
@@ -91,7 +91,7 @@ This table compares how the two systems are built. Read across a row to see how 
 
 ### Why there's no official conversion
 
-The two arts test different things. A judo grade mostly measures throwing, *ukemi* (breakfalls), *kata* and a short ground game in which a pin scores after about 20 seconds. A BJJ belt mostly measures what happens on the ground: guard, passing, escapes and submissions, with no time limit on the mat.
+The two arts test different things. A judo grade mostly measures throwing, *ukemi* (breakfalls), *kata* and a short ground game in which a pin held for 10 seconds scores waza-ari and 20 seconds scores ippon. A BJJ belt mostly measures what happens on the ground: guard, passing, escapes and submissions, with no time limit on the mat.
 
 Neither the IBJJF nor the IJF publishes a conversion. The IBJJF Graduation System leaves promotion to the instructor: "The time taken to graduate the athlete from White Belt to Black Belt is at the professor's discretion" (Article 3.2.2). Your judo rank is a fact your BJJ professor will take into account. It does not convert into a BJJ belt.
 
