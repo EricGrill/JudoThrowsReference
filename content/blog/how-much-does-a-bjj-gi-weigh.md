@@ -10,7 +10,7 @@ tags:
   - "ibjjf"
 image: "/blog/images/how-much-does-a-bjj-gi-weigh.png"
 imageAlt: "Jiujitsu Tools Blog cover card: the white headline How Much Does a BJJ Gi Weigh? under a gold Weigh-In Prep label on a black background"
-draft: true
+draft: true # Before publishing: link the CHA-5900 IBJJF vs ADCC weigh-in post in the "Other organisations" paragraph.
 ---
 
 An adult BJJ gi in sizes A1 to A4 weighs about 2.7 to 4.6 lb (1.2 to 2.1 kg) for the jacket and pants, going by the IBJJF-legal gis whose brands publish a weight for every size. A light competition gi in A2 is about 3 lb (1.4 kg). A heavy one in A4 is closer to 4.6 lb (2.1 kg). Add your belt on top.
@@ -29,7 +29,7 @@ The IBJJF weighs you in the gi you will fight in. Its [weigh-in page](https://ib
 
 So the division limits on the [IBJJF weight table](https://ibjjf.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBa01LIiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--76b0ed0d90742144783a4474ec88779c4d146d54/tabela-gi-kg-majors.pdf) include your gi and belt. If you are an adult male middleweight (82.3 kg, about 181.4 lb), your body has to come in under that by however much your gi and belt weigh.
 
-Other organisations weigh in differently, for example the day before or without a gi. This post doesn't cover those rules. Check your event's rules, and use the [competition weight calculator](/competition-weight) to see IBJJF and ADCC divisions side by side.
+Other organisations weigh in differently, for example the day before or without a gi. This post doesn't cover those rules. Check your event's rules, and use the [competition weight calculator](/competition-weight) to switch between IBJJF and ADCC divisions.
 
 ## Gi weights by size and weave
 
@@ -40,7 +40,7 @@ Few brands publish a weight for every size. These ones do. Weights are for the j
 | [Gold BJJ Comp380](https://goldbjj.com/products/comp380-gi) (380 GSM pearl / 10 oz ripstop) | 2.73 lb / 1.24 kg | 3.02 lb / 1.37 kg | 3.23 lb / 1.46 kg | 3.53 lb / 1.60 kg |
 | [Hayabusa Lightweight](https://www.hayabusafight.com/products/pearl-weave-light-jiu-jitsu-gi) (420 GSM pearl / 8 oz ripstop) | 2.9 lb / 1.32 kg | 3.0 lb / 1.36 kg | 3.1 lb / 1.41 kg | 3.5 lb / 1.59 kg |
 | [Gold BJJ Foundation](https://goldbjj.com/products/foundation-gi) (450 GSM pearl / 10 oz ripstop) | 2.99 lb / 1.36 kg | 3.23 lb / 1.47 kg | 3.44 lb / 1.56 kg | 3.76 lb / 1.70 kg |
-| [Gold BJJ Calavera](https://goldbjj.com/products/calavera-gold-weave-gi) (450 GSM gold weave / 10 oz ripstop) | 3.63 lb / 1.64 kg | 3.69 lb / 1.68 kg | 4.01 lb / 1.82 kg | 4.39 lb / 1.99 kg |
+| [Gold BJJ Calavera](https://goldbjj.com/products/calavera-gold-weave-gi) (450 GSM gold weave / 10 oz ripstop) | 3.63 lb / 1.65 kg | 3.69 lb / 1.67 kg | 4.01 lb / 1.82 kg | 4.39 lb / 1.99 kg |
 | [Gold BJJ Valiant](https://goldbjj.com/products/valiant-gi) (550 GSM pearl / 12 oz ripstop) | 3.73 lb / 1.69 kg | 3.88 lb / 1.76 kg | 4.19 lb / 1.90 kg | 4.62 lb / 2.10 kg |
 
 Gold BJJ lists weights in pounds and ounces; we converted them to decimal pounds and kilograms. Hayabusa lists decimal pounds and says "weights may vary." On a phone, scroll the table sideways.
@@ -50,7 +50,7 @@ What the table shows:
 - **Size matters about as much as weave.** Going from A1 to A4 adds about 0.6 to 0.9 lb in every gi above.
 - **Fabric weight matters more at the heavy end.** In A2, Gold BJJ's heaviest gi (Valiant) weighs about 0.86 lb (0.39 kg) more than its lightest legal one (Comp380).
 - **Gold weave is heavier than pearl weave at the same GSM.** Gold BJJ's 450 GSM gold weave Calavera is about 0.46 lb heavier in A2 than its 450 GSM pearl weave Foundation. The pants are the same 10 oz ripstop, so the difference is in the jacket.
-- **In-between sizes weigh more.** Gold BJJ's A2H and A2L variants are heavier than its plain A2 in most of its gis. Use the row for the exact size you own.
+- **In-between sizes can weigh noticeably more.** Gold BJJ's A2H and A2L variants are heavier than its plain A2 in most of its gis, sometimes by most of a pound. The table doesn't list them, so if you own an H or L size, check the brand's chart for that exact size.
 
 ### Sources disagree, so check the brand
 
@@ -95,7 +95,7 @@ What you give up:
 - **Some grip resistance.** Gold BJJ says its 450 GSM Foundation is "not as easy to grip as ultralight models." Thinner jackets are easier for an opponent to hold.
 - **Some durability.** Light jackets wear through sooner than mid-weight ones. See [BJJ gi weave types](/blog/bjj-gi-weave-types) for the trade-offs by weave.
 
-If you are a pound or two over, a lighter gi alone won't get you there. Pick a division you can make, or plan the cut early and safely.
+A lighter gi saves at most about a pound. If you are more than that over, pick a division you can make or plan the cut early and safely.
 
 ## Put your gi weight into your plan
 
