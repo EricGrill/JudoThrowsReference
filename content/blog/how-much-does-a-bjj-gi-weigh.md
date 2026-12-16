@@ -50,7 +50,7 @@ What the table shows:
 - **Size matters about as much as weave.** Going from A1 to A4 adds about 0.6 to 0.9 lb in every gi above.
 - **Fabric weight matters more at the heavy end.** In A2, Gold BJJ's heaviest gi (Valiant) weighs about 0.86 lb (0.39 kg) more than its lightest legal one (Comp380).
 - **Gold weave is heavier than pearl weave at the same GSM.** Gold BJJ's 450 GSM gold weave Calavera is about 0.46 lb heavier in A2 than its 450 GSM pearl weave Foundation. The pants are the same 10 oz ripstop, so the difference is in the jacket.
-- **Height-specific sizes weigh more.** Gold BJJ's A2H and A2L are heavier than its A2 in most of its gis. Use the row for the exact size you own.
+- **In-between sizes weigh more.** Gold BJJ's A2H and A2L variants are heavier than its plain A2 in most of its gis. Use the row for the exact size you own.
 
 ### Sources disagree, so check the brand
 
