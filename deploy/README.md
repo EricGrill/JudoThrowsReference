@@ -7,7 +7,8 @@ change is needed for this launch.
 The reference app runs as the independent `jiujitsu-reference` Docker Compose project
 on the external `bjjchat_bjj-network`. It has no published host port, database, secrets,
 or writable application volume. The existing tools service remains running and serves
-the calculator, timer, blog, and Next.js asset routes.
+the calculator, timer, and Next.js asset routes. The blog (`/blog`, its posts,
+`/blog/feed.xml`, and `/sitemap.xml`) is served by this app from `content/blog`.
 
 `00-jiujitsutools-reference.conf` loads before the existing microsite definitions. It
 owns the apex and www hostnames, redirects HTTP and www to the canonical HTTPS apex,
