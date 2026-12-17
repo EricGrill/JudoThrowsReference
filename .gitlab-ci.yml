@@ -29,7 +29,8 @@ verify:
   stage: verify
   interruptible: true
   script:
-    - test ! -S /var/run/docker.sock
+    # No docker-socket guard here: the shared runner mounts /var/run/docker.sock
+    # into every job container (see CHA-8092), so `test ! -S` would always fail.
     - npm ci
     - npm test
     - npm run check
